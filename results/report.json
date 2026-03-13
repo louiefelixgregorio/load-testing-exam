@@ -1,0 +1,18 @@
+{
+  "timestamp": "2026-03-13T16:49:58.503942",
+  "results_file": "results\\test_results.jtl",
+  "statistics": {
+    "total_requests": 250,
+    "successful_requests": 249,
+    "failed_requests": 1,
+    "success_rate": 99.6,
+    "min_response_time": 239,
+    "max_response_time": 4813,
+    "average_response_time": 775.884,
+    "median_response_time": 290,
+    "p95_response_time": 2701,
+    "p99_response_time": 3613,
+    "total_bytes": 132030
+  },
+  "sample_count": 250
+}

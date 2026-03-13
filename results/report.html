@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Load Test Report</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        h1 { color: #333; }
+        table { border-collapse: collapse; width: 100%; margin: 20px 0; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background-color: #4CAF50; color: white; }
+        tr:nth-child(even) { background-color: #f2f2f2; }
+        .success { color: green; font-weight: bold; }
+        .failure { color: red; font-weight: bold; }
+        .metric { font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>Load Test Report</h1>
+    <p><strong>Generated:</strong> 2026-03-13 16:49:58</p>
+    <p><strong>Results File:</strong> results\test_results.jtl</p>
+
+    <h2>Test Summary</h2>
+    <table>
+        <tr>
+            <th>Metric</th>
+            <th>Value</th>
+        </tr>
+        <tr>
+            <td>Total Requests</td>
+            <td><span class="metric">250</span></td>
+        </tr>
+        <tr>
+            <td>Successful Requests</td>
+            <td><span class="success">249</span></td>
+        </tr>
+        <tr>
+            <td>Failed Requests</td>
+            <td><span class="failure">1</span></td>
+        </tr>
+        <tr>
+            <td>Success Rate</td>
+            <td><span class="metric">99.60%</span></td>
+        </tr>
+    </table>
+
+    <h2>Response Time Statistics (ms)</h2>
+    <table>
+        <tr>
+            <th>Statistic</th>
+            <th>Value (ms)</th>
+        </tr>
+        <tr>
+            <td>Average</td>
+            <td>775.88</td>
+        </tr>
+        <tr>
+            <td>Median (p50)</td>
+            <td>290.00</td>
+        </tr>
+        <tr>
+            <td>Min</td>
+            <td>239</td>
+        </tr>
+        <tr>
+            <td>Max</td>
+            <td>4813</td>
+        </tr>
+        <tr>
+            <td>95th Percentile (p95)</td>
+            <td>2701.00</td>
+        </tr>
+        <tr>
+            <td>99th Percentile (p99)</td>
+            <td>3613.00</td>
+        </tr>
+    </table>
+
+    <h2>Additional Metrics</h2>
+    <table>
+        <tr>
+            <th>Metric</th>
+            <th>Value</th>
+        </tr>
+        <tr>
+            <td>Total Bytes Received</td>
+            <td>132,030 bytes</td>
+        </tr>
+    </table>
+
+    <h2>Response Code Distribution</h2>
+    <table>
+        <tr>
+            <th>Response Code</th>
+            <th>Count</th>
+            <th>Percentage</th>
+        </tr>
+        <tr>
+            <td>200</td>
+            <td>249</td>
+            <td>99.60%</td>
+        </tr>
+        <tr>
+            <td>502</td>
+            <td>1</td>
+            <td>0.40%</td>
+        </tr>
+    </table>
+</body>
+</html>

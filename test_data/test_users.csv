@@ -1,0 +1,16 @@
+userid,username,email,password,firstname,lastname,department
+USR001,user_01,test.user.01@testdomain.com,SecurePass123!,John,Doe,Engineering
+USR002,user_02,test.user.02@testdomain.com,SecurePass123!,Jane,Smith,Marketing
+USR003,user_03,test.user.03@testdomain.com,SecurePass123!,Robert,Johnson,Sales
+USR004,user_04,test.user.04@testdomain.com,SecurePass123!,Patricia,Brown,HR
+USR005,user_05,test.user.05@testdomain.com,SecurePass123!,Michael,Davis,Finance
+USR006,user_06,test.user.06@testdomain.com,SecurePass123!,Linda,Miller,Operations
+USR007,user_07,test.user.07@testdomain.com,SecurePass123!,William,Wilson,IT
+USR008,user_08,test.user.08@testdomain.com,SecurePass123!,Barbara,Moore,Engineering
+USR009,user_09,test.user.09@testdomain.com,SecurePass123!,David,Taylor,Marketing
+USR010,user_10,test.user.10@testdomain.com,SecurePass123!,Susan,Anderson,Sales
+USR011,user_11,test.user.11@testdomain.com,SecurePass123!,Richard,Thomas,HR
+USR012,user_12,test.user.12@testdomain.com,SecurePass123!,Jessica,Jackson,Finance
+USR013,user_13,test.user.13@testdomain.com,SecurePass123!,Charles,White,Operations
+USR014,user_14,test.user.14@testdomain.com,SecurePass123!,Karen,Harris,IT
+USR015,user_15,test.user.15@testdomain.com,SecurePass123!,Christopher,Martin,Engineering

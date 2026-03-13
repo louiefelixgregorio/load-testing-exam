@@ -1,0 +1,92 @@
+name: Load Testing CI/CD Pipeline
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+  schedule:
+    # Run daily at 2 AM UTC
+    - cron: '0 2 * * *'
+  workflow_dispatch:
+
+jobs:
+  load-test:
+    runs-on: ubuntu-latest
+    name: JMeter Load Test
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Set up JDK 11
+        uses: actions/setup-java@v3
+        with:
+          java-version: '11'
+          distribution: 'temurin'
+
+      - name: Install JMeter
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y jmeter
+          jmeter --version
+
+      - name: Create results directory
+        run: mkdir -p results
+
+      - name: Run Load Test
+        run: |
+          jmeter -n \
+            -t test_plans/LoadTest_50Users_0RampUp.jmx \
+            -l results/test_results.jtl \
+            -j results/jmeter.log \
+            -e -o results/html_report
+
+      - name: Generate Test Report
+        if: always()
+        run: |
+          echo "# Load Test Report" > results/REPORT.md
+          echo "## Test Configuration" >> results/REPORT.md
+          echo "- **Virtual Users:** 50" >> results/REPORT.md
+          echo "- **Ramp-up Time:** 0 seconds" >> results/REPORT.md
+          echo "- **Test Plan:** LoadTest_50Users_0RampUp.jmx" >> results/REPORT.md
+          echo "- **Timestamp:** $(date)" >> results/REPORT.md
+          echo "" >> results/REPORT.md
+          echo "## Results" >> results/REPORT.md
+          echo "\`\`\`" >> results/REPORT.md
+          tail -n 50 results/jmeter.log >> results/REPORT.md || echo "No logs available" >> results/REPORT.md
+          echo "\`\`\`" >> results/REPORT.md
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v3
+        with:
+          name: jmeter-results
+          path: results/
+          retention-days: 30
+
+      - name: Upload HTML Report
+        if: always()
+        uses: actions/upload-artifact@v3
+        with:
+          name: jmeter-html-report
+          path: results/html_report/
+          retention-days: 30
+
+      - name: Publish test results
+        if: always()
+        uses: EnricoMi/publish-unit-test-result-action@v2
+        with:
+          files: results/test_results.jtl
+          check_name: Load Test Results
+          comment_mode: always
+
+      - name: Check test success
+        run: |
+          if [ -f results/test_results.jtl ]; then
+            echo "✓ Test results collected successfully"
+            ls -lah results/
+          else
+            echo "✗ Test failed - no results file"
+            exit 1
+          fi
